@@ -1,0 +1,31 @@
+{
+  "experience_count": 1,
+  "experience": [
+    {
+      "company": "National Institute of Technology Kurukshetra",
+      "role": "Research Intern",
+      "duration": "August 2025 - Present",
+      "highlights": [
+        "Under the guidance of Dr. Ghanpriya Singh, developed a high-accuracy emotion classification framework.",
+        "Utilized Python, PyTorch, and the DEAP framework for signal processing."
+      ]
+    }
+  ],
+  "certifications_count": 3,
+  "certifications": [
+    "Google Analytics for Beginners",
+    "Goldman Sachs Software Engineering on Forage",
+    "Machine Learning using Python, NIELIT"
+  ],
+  "projects_count": 1,
+  "projects": [
+    {
+      "name": "Civic Issue Reporting Platform",
+      "desc_len": 66
+    }
+  ],
+  "achievements_count": 1,
+  "achievements": [
+    "Won first prize in hackathon"
+  ]
+}

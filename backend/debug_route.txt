@@ -1,0 +1,44 @@
+app.get('/api/faculty/student-progress', async (req, res) => {
+  try {
+    const students = await Student.find({}).lean();
+    console.log(`[StudentProgress] Processing ${students.length} students`);
+
+    const progressList = students.map(s => {
+      const prob = (s.ats_metrics && s.ats_metrics.placement_probability) || 0;
+      const score = (s.ats_metrics && s.ats_metrics.total_score) || 0;
+      const history = (s.ats_metrics && s.ats_metrics.score_history) || [];
+
+      // Robust email capture
+      const email = s.email || s.userEmail || s.Email || (s.studentId ? `${s.studentId}@pms.edu` : '');
+      const name = s.name || (email ? email.split('@')[0] : 'Unknown');
+
+      if (!email) {
+        console.warn(`[StudentProgress] Missing email for student: ${s._id} (${s.name})`);
+      }
+
+      let trend = 'neutral';
+      if (history.length >= 2) {
+        const last = history[history.length - 1].score;
+        const prev = history[history.length - 2].score;
+        if (last > prev) trend = 'up';
+        else if (last < prev) trend = 'down';
+      }
+
+      return {
+        id: s._id,
+        name: name,
+        email: email,
+        rollNo: s.studentId || (email ? email.split('@')[0] : 'N/A'),
+        department: s.branch || s.department || 'General',
+        placementProbability: Math.round(prob),
+        skillScore: Math.round(score),
+        trend: trend,
+        lastActive: s.updatedAt ? new Date(s.updatedAt).toLocaleDateString() : 'N/A'
+      };
+    });
+    return res.json({ students: progressList });
+  } catch (err) {
+    console.error('faculty student-progress error:', err);
+    return res.status(500).json({ message: 'Failed to fetch student progress', error: err.message });
+  }
+});
